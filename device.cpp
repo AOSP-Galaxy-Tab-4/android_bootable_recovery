@@ -102,9 +102,15 @@ static const menu ADVANCED_MENU = {
 
 static const char* MAIN_MENU_NAMES[] = {
     "Reboot system now",
+#ifdef SINGULARITY_RECOVERY
+    "Install update package",
+    "Wipe / factory reset",
+    "Advanced tools",
+#else
     "Apply update",
     "Factory reset",
     "Advanced",
+#endif
     nullptr
 };
 static const menu_entry MAIN_MENU_ENTRIES[] = {
