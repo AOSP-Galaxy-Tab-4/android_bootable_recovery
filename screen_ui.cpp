@@ -301,12 +301,7 @@ void ScreenRecoveryUI::draw_screen_locked() {
             property_get("ro.bootimage.build.fingerprint", recovery_fingerprint, "");
 
             SetColor(INFO);
-#ifdef SINGULARITY_RECOVERY
-            DrawTextLine(TEXT_INDENT, &y, "Singularity Recovery", true);
-            DrawTextLine(TEXT_INDENT, &y, "Samsung SM-T230 / SM-T230NU (degas / degaswifi)", false);
-#else
             DrawTextLine(TEXT_INDENT, &y, "Android Recovery", true);
-#endif
             for (auto& chunk : android::base::Split(recovery_fingerprint, ":")) {
                 DrawTextLine(TEXT_INDENT, &y, chunk.c_str(), false);
             }
