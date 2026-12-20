@@ -302,6 +302,7 @@ void ScreenRecoveryUI::draw_screen_locked() {
 
             SetColor(INFO);
             DrawTextLine(TEXT_INDENT, &y, "Lineage Recovery", true);
+            DrawTextLine(TEXT_INDENT, &y, "Samsung SM-T230 / SM-T230NU (degas / degaswifi)", false);
             for (auto& chunk : android::base::Split(recovery_fingerprint, ":")) {
                 DrawTextLine(TEXT_INDENT, &y, chunk.c_str(), false);
             }
