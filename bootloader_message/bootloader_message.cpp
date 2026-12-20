@@ -52,7 +52,8 @@ static std::string get_misc_blk_device(std::string* err) {
   }
   fstab_rec* record = fs_mgr_get_entry_for_mount_point(fstab, "/misc");
   if (record == nullptr) {
-    *err = "failed to find /misc partition";
+    // Some devices (e.g. degas/PXA1088) have no AOSP misc partition.
+    err->clear();
     return "";
   }
   return record->blk_device;
